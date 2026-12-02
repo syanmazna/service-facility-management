@@ -19,10 +19,10 @@ export default function Dashboard({ reports }) {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 6;
 
-  // Filter laporan
+  // Filter laporan (termasuk area kampus)
   const filteredReports = reports.filter((item) => {
     const matchOwner = viewMode === 'mine' ? item.pelapor === user.nama : true;
-    const lokasiLengkap = `${item.gedung} ${item.lantai} ${item.ruangan}`.toLowerCase();
+    const lokasiLengkap = `${item.kampus || ''} ${item.gedung} ${item.lantai} ${item.ruangan}`.toLowerCase();
     const matchSearch =
       item.judul.toLowerCase().includes(searchQuery.toLowerCase()) ||
       lokasiLengkap.includes(searchQuery.toLowerCase());
@@ -209,7 +209,6 @@ export default function Dashboard({ reports }) {
 
                   <h3 className="font-bold text-slate-800 text-base line-clamp-1">{item.judul}</h3>
 
-                  {/* Deskripsi Kartu dengan Tombol Translate saat mode EN */}
                   <TranslatableText
                     text={item.deskripsi}
                     className="text-xs text-slate-600 line-clamp-2"
@@ -217,11 +216,14 @@ export default function Dashboard({ reports }) {
 
                   <div className="pt-2 space-y-1 text-xs text-slate-500 border-t border-slate-100">
                     <div className="flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-slate-400" />
-                      <span>{item.gedung} • {item.lantai} • {item.ruangan}</span>
+                      <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                      <span className="line-clamp-1">
+                        {item.kampus ? `${item.kampus} • ` : ''}
+                        {item.gedung} • {item.lantai} • {item.ruangan}
+                      </span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                      <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       <span>{item.tanggal} • {t.byUser} {item.pelapor}</span>
                     </div>
                   </div>

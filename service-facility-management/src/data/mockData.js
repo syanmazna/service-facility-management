@@ -9,6 +9,18 @@ export const KATEGORI_LIST = [
   'Fasilitas Lainnya',
 ];
 
+export const KAMPUS_LIST = [
+  'Kampus 1 (Ciputat)',
+  'Kampus 2 (Cireundeu)',
+  'Kampus PPG (Bojongsari)',
+];
+
+export const KAMPUS_MAP_QUERY = {
+  'Kampus 1 (Ciputat)': '-6.3065,106.7539',
+  'Kampus 2 (Cireundeu)': '-6.3112,106.7628',
+  'Kampus PPG (Bojongsari)': '-6.3958,106.7432',
+};
+
 export const STATUS_LIST = ['Menunggu', 'Diproses', 'Selesai', 'Ditolak'];
 
 export const INITIAL_REPORTS = [
@@ -16,6 +28,7 @@ export const INITIAL_REPORTS = [
     id: 1,
     judul: 'AC Bocor dan Tidak Dingin',
     kategori: 'AC',
+    kampus: 'Kampus 1 (Ciputat)',
     gedung: 'Gedung FST',
     lantai: 'Lantai 3',
     ruangan: 'R. 304',
@@ -33,10 +46,11 @@ export const INITIAL_REPORTS = [
     id: 2,
     judul: 'Koneksi Wi-Fi Kampus Terputus',
     kategori: 'Jaringan Internet',
-    gedung: 'Gedung FST',
+    kampus: 'Kampus 2 (Cireundeu)',
+    gedung: 'Gedung FISIP',
     lantai: 'Lantai 2',
     ruangan: 'Lab Komputer 1',
-    deskripsi: 'Sinyal Wi-Fi FST-Net terhubung tapi tidak ada akses internet saat praktikum.',
+    deskripsi: 'Sinyal Wi-Fi kampus terhubung tapi tidak ada akses internet saat praktikum.',
     foto_url: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=600&q=80',
     status: 'Diproses',
     pelapor: 'Budi Santoso',
@@ -50,7 +64,8 @@ export const INITIAL_REPORTS = [
     id: 3,
     judul: 'Kabel HDMI Proyektor Rusak',
     kategori: 'Proyektor',
-    gedung: 'Gedung Teater',
+    kampus: 'Kampus PPG (Bojongsari)',
+    gedung: 'Gedung Utama PPG',
     lantai: 'Lantai 1',
     ruangan: 'Aula Utama',
     deskripsi: 'Tampilan layar berkedip merah karena konektor HDMI longgar.',

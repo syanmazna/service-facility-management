@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import StatusBadge from '../components/StatusBadge';
 import TranslatableText from '../components/TranslatableText';
-import { STATUS_LIST } from '../data/mockData';
+import { STATUS_LIST, KAMPUS_MAP_QUERY } from '../data/mockData';
 
 export default function DetailLaporan({
   reports,
@@ -37,6 +37,11 @@ export default function DetailLaporan({
     );
   }
 
+  // Susun query Google Maps sesuai area kampus yang dipilih
+  const mapQuery = encodeURIComponent(
+    KAMPUS_MAP_QUERY[report.kampus] || `${report.gedung} UIN Syarif Hidayatullah Jakarta`
+  );
+  const mapEmbedUrl = `https://maps.google.com/maps?q=${mapQuery}&z=17&output=embed`;
   const handleCommentSubmit = (e) => {
     e.preventDefault();
     if (!commentText.trim()) return;
@@ -144,7 +149,6 @@ export default function DetailLaporan({
 
           <h1 className="text-2xl font-bold text-slate-800">{report.judul}</h1>
 
-          {/* Deskripsi Laporan dengan Tombol Translate saat mode EN */}
           <TranslatableText
             text={report.deskripsi}
             className="text-sm text-slate-600 leading-relaxed"
@@ -154,6 +158,7 @@ export default function DetailLaporan({
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-blue-600 shrink-0" />
               <span>
+                {report.kampus && `${report.kampus} • `}
                 {report.gedung}, {report.lantai}, {report.ruangan}
               </span>
             </div>
@@ -274,22 +279,24 @@ export default function DetailLaporan({
           </form>
         </div>
 
-        {/* Kolom Integrasi Google Maps Kampus */}
+        {/* Kolom Integrasi Google Maps Dinamis Sesuai Kampus */}
         <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
           <h2 className="font-bold text-slate-800 text-base">
             {lang === 'id' ? 'Lokasi Kampus (Google Maps)' : 'Campus Location (Google Maps)'}
           </h2>
           <p className="text-xs text-slate-500">
+            {report.kampus && <span className="font-semibold text-slate-700">{report.kampus} • </span>}
             {report.gedung} • {report.lantai} ({report.ruangan})
           </p>
           <div className="rounded-lg overflow-hidden border border-slate-200 h-60">
             <iframe
-              title="Lokasi Kampus FST"
+              key={mapEmbedUrl}
+              title={`Lokasi ${report.kampus || report.gedung}`}
               width="100%"
               height="100%"
               style={{ border: 0 }}
               loading="lazy"
-              src="https://www.google.com/maps?q=Fakultas+Sains+dan+Teknologi+UIN+Syarif+Hidayatullah+Jakarta&output=embed"
+              src={mapEmbedUrl}
             />
           </div>
         </div>

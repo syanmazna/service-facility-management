@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Upload, Camera, ArrowLeft, Image as ImageIcon, AlertCircle, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
-import { KATEGORI_LIST } from '../data/mockData';
+import { KATEGORI_LIST, KAMPUS_LIST } from '../data/mockData';
 
 export default function BuatLaporan({ onAddReport }) {
   const { user } = useAuth();
@@ -13,6 +13,7 @@ export default function BuatLaporan({ onAddReport }) {
   const [formData, setFormData] = useState({
     judul: '',
     kategori: KATEGORI_LIST[0],
+    kampus: KAMPUS_LIST[0],
     gedung: '',
     lantai: '',
     ruangan: '',
@@ -196,6 +197,22 @@ export default function BuatLaporan({ onAddReport }) {
                 ))}
               </select>
             </div>
+          </div>
+
+          {/* Pilihan Area Kampus */}
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">
+              {lang === 'id' ? 'Area Kampus' : 'Campus Area'}
+            </label>
+            <select
+              value={formData.kampus}
+              onChange={(e) => setFormData({ ...formData, kampus: e.target.value })}
+              className="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white text-slate-700"
+            >
+              {KAMPUS_LIST.map((kmp) => (
+                <option key={kmp} value={kmp}>{kmp}</option>
+              ))}
+            </select>
           </div>
 
           {/* Informasi Lokasi: Gedung, Lantai, Ruangan */}
